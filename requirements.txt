@@ -1,0 +1,13 @@
+# Robot Arm Studio v12 - minimal runtime requirements
+numpy>=1.24
+mediapipe>=0.10.21          # imported/initialized only after a successful pick for finger placement
+opencv-python>=4.8          # includes cv2.aruco (use opencv-contrib-python only if you need extra modules)
+pyserial>=3.5
+pybullet>=3.2.5             # optional: 3D view + sliders (run with --no-gui if it won't install)
+ultralytics>=8.4.0          # YOLOE-26 (yoloe-26n-seg.pt) needs the YOLO26 release line (older: clear error, no silent model switch)
+git+https://github.com/ultralytics/CLIP.git   # tokenizer YOLOE / YOLO-World text prompts need
+# torch / torchvision are pulled in by ultralytics. With an NVIDIA GPU install the CUDA build of torch:
+# YOLOE-26n then runs in a few ms per frame with FP16 (chosen automatically).
+# v12.24 voice commands + sound feedback (optional: the app runs without them and says why)
+faster-whisper>=1.0         # offline speech-to-text (CPU int8); the model downloads ONCE into weights/whisper
+sounddevice>=0.4.6          # laptop microphone + speaker (bundles PortAudio on Windows)
